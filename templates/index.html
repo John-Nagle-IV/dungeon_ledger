@@ -1,0 +1,51 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="min-h-[80vh] flex flex-col justify-center items-center text-center space-y-8">
+    
+    <div class="space-y-4 animate-fade-in-up">
+        <h1 class="text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 drop-shadow-lg">
+            Dungeon Ledger
+        </h1>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+            The ultimate inventory management system for tabletop RPGs. 
+            Track weight, currency, and containers with recursive precision.
+        </p>
+    </div>
+
+    <div class="flex gap-6 mt-8">
+        {% if user.is_authenticated %}
+            <a href="{% url 'inventory:index' %}" class="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white text-lg font-bold rounded-lg shadow-lg hover:shadow-indigo-500/50 transition transform hover:-translate-y-1 border border-indigo-400">
+                <i class="fa-solid fa-dungeon mr-2"></i> Enter the Vault
+            </a>
+        {% else %}
+            <a href="/accounts/login/" class="px-8 py-4 bg-slate-700 hover:bg-slate-600 text-white text-lg font-bold rounded-lg shadow-lg border border-slate-500 transition">
+                <i class="fa-solid fa-key mr-2"></i> Log In
+            </a>
+            <a href="/accounts/signup/" class="px-8 py-4 bg-yellow-600 hover:bg-yellow-500 text-white text-lg font-bold rounded-lg shadow-lg border border-yellow-400 transition">
+                <i class="fa-solid fa-scroll mr-2"></i> Sign Up
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-left max-w-5xl">
+        <div class="glass-panel p-6 rounded-xl border border-slate-700 bg-slate-800/50">
+            <div class="text-yellow-500 text-3xl mb-4"><i class="fa-solid fa-scale-balanced"></i></div>
+            <h3 class="text-xl font-bold text-white mb-2">Recursive Weight</h3>
+            <p class="text-gray-400 text-sm">Put a coin in a purse, the purse in a bag, the bag in a cart. We calculate the total weight instantly.</p>
+        </div>
+        <div class="glass-panel p-6 rounded-xl border border-slate-700 bg-slate-800/50">
+            <div class="text-blue-500 text-3xl mb-4"><i class="fa-solid fa-shop"></i></div>
+            <h3 class="text-xl font-bold text-white mb-2">Merchant Ledgers</h3>
+            <p class="text-gray-400 text-sm">Track every copper piece. Buy low, sell high, and keep a permanent history of transactions.</p>
+        </div>
+        <div class="glass-panel p-6 rounded-xl border border-slate-700 bg-slate-800/50">
+            <div class="text-green-500 text-3xl mb-4"><i class="fa-solid fa-puzzle-piece"></i></div>
+            <h3 class="text-xl font-bold text-white mb-2">System Agnostic</h3>
+            <p class="text-gray-400 text-sm">Dolmenwood coins? D&D pounds? Pathfinder bulk? Define your units and slots per game.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
